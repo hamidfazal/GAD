@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Hamid Fazal's Psychiatry Case Scenario Series - Generalized Anxiety Disorder</title>
+    <!-- Google Fonts Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f1d;
+            --bg-card: #131a2e;
+            --teal-accent: #14b8a6;
+            --teal-hover: #0d9488;
+            --gold-highlight: #eab308;
+            --gold-hover: #ca8a04;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --danger-color: #ef4444;
+            --success-color: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus+Jakarta+Sans', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #131a2e 0%, #0f172a 100%);
+            border-left: 4px solid var(--teal-accent);
+            padding: 40px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-series {
+            color: var(--teal-accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--teal-accent);
+            flex-shrink: 0;
+        }
+
+        .profile-content {
+            flex-grow: 1;
+        }
+
+        .profile-name {
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+        }
+
+        .profile-creds {
+            color: var(--teal-accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .profile-bio {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .badge.specialty-lead {
+            border-color: var(--teal-accent);
+            color: var(--teal-accent);
+            background-color: rgba(20, 184, 166, 0.05);
+        }
+
+        .profile-quote {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            border-left: 2px solid var(--border-color);
+            padding-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Case Navigation / Main Structure Cards */
+        .case-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .case-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .case-stem {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .meta-badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .meta-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-difficulty {
+            background-color: rgba(234, 179, 8, 0.1);
+            color: var(--gold-highlight);
+            border: 1px solid var(--gold-highlight);
+        }
+
+        .badge-time {
+            background-color: #1e293b;
+            color: #94a3b8;
+        }
+
+        /* Narrative blocks */
+        .narrative-voice {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            background-color: rgba(30, 41, 59, 0.4);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid var(--teal-accent);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .narrative-voice::before {
+            content: "“";
+            font-size: 3rem;
+            color: rgba(20, 184, 166, 0.15);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        /* Tables styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .clinical-table th, .clinical-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .clinical-table th {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .flagged-abnormal {
+            color: var(--danger-color);
+            font-weight: 600;
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        /* Collapsible details styling */
+        details.differential-item {
+            background-color: #1a233d;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        details.differential-item summary {
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        details.differential-item summary:hover {
+            background-color: #222d4a;
+        }
+
+        .details-content {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Decisions buttons */
+        .decision-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .decision-option {
+            background-color: #1e293b;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .decision-option:hover {
+            border-color: var(--gold-highlight);
+            background-color: #24324d;
+        }
+
+        .decision-option.selected {
+            border-color: var(--gold-highlight);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.05) 0%, #1e293b 100%);
+        }
+
+        .action-btn {
+            background-color: var(--gold-highlight);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .reveal-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #1e293b;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold-highlight);
+        }
+
+        .hidden-element {
+            display: none;
+        }
+
+        /* Clinical Pearl Card / Boxes */
+        .pearl-card {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.05) 0%, rgba(19, 26, 46, 1) 100%);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            border-left: 4px solid var(--teal-accent);
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .pearl-card h4 {
+            color: var(--teal-accent);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* Flowchart styling */
+        .flowchart-seq {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .flowchart-step {
+            background-color: #1a233d;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .flowchart-step::after {
+            content: "↓";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--teal-accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .flowchart-step:last-child::after {
+            display: none;
+        }
+
+        .flowchart-title {
+            color: var(--teal-accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Quiz Elements */
+        .quiz-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+        }
+
+        .quiz-item:last-child {
+            border-bottom: none;
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-opt-btn {
+            background-color: #1a233d;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: background-color 0.2s;
+        }
+
+        .quiz-opt-btn:hover {
+            background-color: #222d4a;
+        }
+
+        .quiz-opt-btn.correct {
+            border-color: var(--success-color);
+            background-color: rgba(34, 197, 94, 0.1);
+        }
+
+        .quiz-opt-btn.incorrect {
+            border-color: var(--danger-color);
+            background-color: rgba(239, 104, 104, 0.1);
+        }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            padding-left: 10px;
+            border-left: 2px solid var(--teal-accent);
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .site-footer p {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .profile-quote {
+                border-left: none;
+                border-top: 2px solid var(--border-color);
+                padding-left: 0;
+                padding-top: 10px;
+            }
+            .case-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-series">Dr. Hamid Fazal's Psychiatry Case Scenario Series</div>
+            <h1 class="hero-title">Generalized Anxiety Disorder (GAD)</h1>
+            <div class="hero-tagline">Understanding Psychiatry Through Clinical Reasoning, Evidence, and Compassionate Care</div>
+        </header>
+
+        <!-- Author Profile Card -->
+        <section class="profile-card">
+            <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" class="profile-img">
+            <div class="profile-content">
+                <h3 class="profile-name">Dr. Hamid Fazal</h3>
+                <div class="profile-creds">MBBS, ECFMG Certified, PGD (Nutrition)</div>
+                <p class="profile-bio">Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Psychiatry, Critical Care Medicine, Community Mental Health, Cognitive Aging and Dementia, Chronic Kidney Disease and Dialysis Care, Clinical Nutrition, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning, evidence-based practice, and compassionate patient-centered care.</p>
+                <div class="badges-container">
+                    <span class="badge specialty-lead">Psychiatry</span>
+                    <span class="badge specialty-lead">Community Mental Health</span>
+                    <span class="badge specialty-lead">Clinical Reasoning</span>
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Clinical Nutrition</span>
+                    <span class="badge">Medical Education</span>
+                </div>
+                <div class="profile-quote">"Understanding psychiatry through clinical reasoning, evidence, and compassionate care."</div>
+            </div>
+        </section>
+
+        <!-- 1. Case Header -->
+        <main class="case-card">
+            <div class="case-card-header">
+                <div class="case-stem">34-Year-Old Female Presenting with Intractable Insomnia and Muscle Tension</div>
+                <div class="meta-badges">
+                    <span class="meta-badge badge-difficulty">Tier: Intermediate (PGY-2-3)</span>
+                    <span class="meta-badge badge-time">Est. 20 Mins</span>
+                </div>
+            </div>
+
+            <!-- 2. Narrative Intro & History -->
+            <div class="narrative-voice">
+                "Welcome to the outpatient mental health check-up clinic. Today we are evaluating a patient whose physical somatic complaints have brought her to multiple medical providers over the past year. As we review her history, guard against premature diagnostic closure—somatic presentations frequently mask psychiatric pathology, but organic lookalikes can just as easily mimic chronic anxiety."
+            </div>
+
+            <h3>Clinical History</h3>
+            <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 12px;">
+                <p><strong>Chief Complaint:</strong> "I can't sleep, my whole body aches, and I feel like I'm constantly waiting for something terrible to happen."</p>
+                <p><strong>History of Present Illness (HPI):</strong> The patient is a 34-year-old female graphic designer who describes a 9-month history of progressive, unrelenting worry that she terms "unstoppable." Her anxiety is broad-based, shifting fluidly between concerns over her professional deadlines, the health of her elderly parents (who are stable), her financial stability, and minor household chores. She notes she cannot control these intrusive worries, which occupy the majority of her waking hours.</p>
+                <p>She describes severe middle-insomnia (waking up at 3:00 AM unable to fall back asleep), profound daytime fatigue, marked irritability, and an invariant sense of being "keyed up" or on edge. Furthermore, she complains of widespread, dull muscular pain localized heavily across her upper trapezius muscles and neck. <strong>[Pertinent Positive]:</strong> She confirms this continuous state of muscle tension and restlessness has been ongoing for at least 8 months, occurring nearly every single day.</p>
+                <p><strong>[Deliberate Red Herring]:</strong> She reports an episode of sudden-onset palpitation, shortness of breath, and intense dizziness about 2 months ago while grocery shopping, which resolved within 15 minutes. She has lived in dread of another episode, but has not experienced an identical recurrence.</p>
+                <p><strong>Past Medical/Psychiatric History (PMH/PSH):</strong> Irritable Bowel Syndrome (IBS), diagnosed 3 years ago; intermittent tension headaches. No prior psychiatric hospitalizations or formal diagnoses.</p>
+                <p><strong>Medications & Allergies:</strong> Mebeverine 135mg three times daily as needed for abdominal cramping; Paracetamol 500mg as needed for headaches. NKDA.</p>
+                <p><strong>Family History:</strong> Mother has a history of "chronic nerves" and recurrent depressive episodes. Maternal aunt diagnosed with Major Depressive Disorder.</p>
+                <p><strong>Social Context:</strong> Married, no children. Works from home under tight contract deadlines. Reports consuming 4-5 cups of strong black tea daily to fight off her persistent daytime fatigue. Denies alcohol, illicit substance use, or commercial supplement use.</p>
+                <p><strong>Review of Systems (ROS):</strong> Positive for intermittent abdominal bloating, globus sensation (feeling of a lump in the throat), cold hands, and subjective concentration difficulties. Denies sustained low mood, anhedonia, suicidal ideation, visual or auditory hallucinations, weight changes, or heat/cold intolerance.</p>
+            </div>
+        </main>
+
+        <!-- 3 & 4. Vitals & Physical Exam -->
+        <section class="case-card">
+            <h3>Objective Assessment</h3>
+            
+            <h4 style="margin-top: 20px; color: var(--teal-accent);">Vital Signs</h4>
+            <div class="table-responsive">
+                <table class="clinical-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Blood Pressure</td>
+                            <td>128/82 mmHg</td>
+                            <td>Prehypertension / Borderline acceptable</td>
+                        </tr>
+                        <tr>
+                            <td>Heart Rate</td>
+                            <td class="flagged-abnormal">94 bpm</td>
+                            <td>Mild sinus tachycardia (anxiety/caffeine-induced)</td>
+                        </tr>
+                        <tr>
+                            <td>Respiratory Rate</td>
+                            <td>16 breaths/min</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Temperature</td>
+                            <td>98.4°F (36.9°C)</td>
+                            <td>Afebrile</td>
+                        </tr>
+                        <tr>
+                            <td>SpO2</td>
+                            <td>99% on room air</td>
+                            <td>Normal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="margin-top: 20px; color: var(--teal-accent);">Physical Examination</h4>
+            <div class="table-responsive">
+                <table class="clinical-table">
+                    <thead>
+                        <tr>
+                            <th>System</th>
+                            <th>Findings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>General Appearance</td>
+                            <td>Alert, oriented x 3. Visibly restless, frequently shifting positions in her chair, wringing her hands during the interview. No psychomotor retardation.</td>
+                        </tr>
+                        <tr>
+                            <td>HEENT / Neck</td>
+                            <td>Normocephalic, atraumatic. Thyroid gland is smooth, symmetrical, non-tender, and not enlarged. No lymphadenopathy.</td>
+                        </tr>
+                        <tr>
+                            <td>Cardiovascular</td>
+                            <td>S1, S2 audible, tachycardic, regular rhythm. No murmurs, rubs, or gallops. Peripheral pulses intact.</td>
+                        </tr>
+                        <tr>
+                            <td>Musculoskeletal</td>
+                            <td class="flagged-abnormal">Diffusely increased tone across bilateral trapezius, rhomboid, and cervical paraspinal muscles, with exquisite subjective tenderness upon palpation. No joint swelling, erythema, or focal deficits.</td>
+                        </tr>
+                        <tr>
+                            <td>Neurological</td>
+                            <td>Cranial nerves II-XII intact. Deep tendon reflexes 2+ globally and symmetric. Fine, mild postural tremor noted in bilateral upper extremities when extended. Sensory and motor exams entirely intact.</td>
+                        </tr>
+                        <tr>
+                            <td>Psychiatric (MSE)</td>
+                            <td>Speech normal rate and volume but anxious tone. Mood: "Exhausted and scared." Affect: Anxious, congruent, full range. Thought process: Linear, logical, but highly preoccupied with themes of worry and vulnerability. Thought content: Free of delusions, obsessions, suicidal/homicidal ideation. Cognition: Intact orientation, but struggles mildly with serial 7s due to distractibility. Insight/Judgment: Intact.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. Initial Labs -->
+        <section class="case-card">
+            <h3>Initial Laboratory Investigations</h3>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-muted);">Obtained to screen out endocrine and metabolic mimics of chronic anxiety status.</p>
+            <div class="table-responsive">
+                <table class="clinical-table">
+                    <thead>
+                        <tr>
+                            <th>Test Name</th>
+                            <th>Patient Value</th>
+                            <th>Reference Range</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hemoglobin</td>
+                            <td>12.8 g/dL</td>
+                            <td>12.0 - 15.5 g/dL</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>White Blood Cell (WBC)</td>
+                            <td>6.4 x 10^3/µL</td>
+                            <td>4.5 - 11.0 x 10^3/µL</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Serum TSH</td>
+                            <td>2.1 mIU/L</td>
+                            <td>0.4 - 4.0 mIU/L</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Free T4</td>
+                            <td>1.2 ng/dL</td>
+                            <td>0.8 - 1.8 ng/dL</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Fasting Plasma Glucose</td>
+                            <td>88 mg/dL</td>
+                            <td>70 - 99 mg/dL</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Serum Sodium</td>
+                            <td>139 mEq/L</td>
+                            <td>135 - 145 mEq/L</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Serum Potassium</td>
+                            <td>4.1 mEq/L</td>
+                            <td>3.5 - 5.0 mEq/L</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Serum Calcium</td>
+                            <td>9.4 mg/dL</td>
+                            <td>8.5 - 10.2 mg/dL</td>
+                            <td>Normal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Interactive Differential Diagnosis -->
+        <section class="case-card">
+            <h3>Interactive Differential Diagnosis</h3>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; color: var(--text-muted);">Expand each differential card to analyze the clinical reasoning supporting or refuting the diagnosis based on the history and data gathered so far.</p>
+
+            <details class="differential-item">
+                <summary>1. Generalized Anxiety Disorder (GAD)</summary>
+                <div class="details-content">
+                    <p><strong>Supporting Evidence:</strong> Excessive, uncontrollable worry across multiple domains (work, family health, chores) lasting longer than 6 months (9 months total). Associated with more than 3 physical/cognitive symptoms (insomnia, muscle tension, fatigue, irritability, concentration issues) causing clinical distress. Supported by a family history of affective issues and a comorbid functional somatic syndrome (IBS).</p>
+                    <p><strong>Refuting/Confounding Factors:</strong> The presence of a single panic-like episode must be analyzed to ensure another primary anxiety disorder isn't the primary driver.</p>
+                </div>
+            </details>
+
+            <details class="differential-item">
+                <summary>2. Panic Disorder</summary>
+                <div class="details-content">
+                    <p><strong>Supporting Evidence:</strong> History of a sudden, discrete episode of spontaneous palpitations, dyspnea, and dizziness accompanied by fear of recurrence.</p>
+                    <p><strong>Refuting/Confounding Factors:</strong> The diagnostic requirement for Panic Disorder includes *recurrent, unexpected* panic attacks followed by at least 1 month of persistent worry about additional attacks or maladaptive behavior changes. This patient experienced only a single, isolated attack. Her background worry is broad-based and global, not focused solely on panic recurrence.</p>
+                </div>
+            </details>
+
+            <details class="differential-item">
+                <summary>3. Primary Hyperthyroidism</summary>
+                <div class="details-content">
+                    <p><strong>Supporting Evidence:</strong> Manifests with resting tachycardia, fine upper extremity postural tremors, sleep disruption, anxiety, and extreme restlessness.</p>
+                    <p><strong>Refuting/Confounding Factors:</strong> Ruled out objectively by a normal Serum TSH (2.1 mIU/L) and normal Free T4 (1.2 ng/dL). Physical exam showed no thyroid enlargement, exophthalmos, or skin changes.</p>
+                </div>
+            </details>
+
+            <details class="differential-item">
+                <summary>4. Caffeine-Induced Anxiety Disorder</summary>
+                <div class="details-content">
+                    <p><strong>Supporting Evidence:</strong> Massive daily consumption of methylxanthines (4-5 cups of strong black tea) directly correlates with the mild resting tachycardia, tremor, and middle-insomnia.</p>
+                    <p><strong>Refuting/Confounding Factors:</strong> While excessive caffeine undoubtedly exacerbates the physical manifestations of anxiety, her structural, pervasive worry shifts between multiple domains and outlasts the direct pharmacological effects of caffeine. Thus, it acts as a critical exacerbating factor rather than the primary root cause.</p>
+                </div>
+            </details>
+
+            <details class="differential-item">
+                <summary>5. Major Depressive Disorder (MDD) with Anxious Distress</summary>
+                <div class="details-content">
+                    <p><strong>Supporting Evidence:</strong> Shares insomnia, fatigue, poor concentration, irritability, and an extensive family history of maternal depression.</p>
+                    <p><strong>Refuting/Confounding Factors:</strong> Review of systems explicitly denies core depressive symptoms: no persistent low mood, no anhedonia, no psychomotor slowing, and no suicidal ideation. Worry is future-oriented (anxiety) rather than past/guilt-oriented (depression).</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- 7. Workup Decision Point -->
+        <section class="case-card">
+            <h3>Workup & Initial Clinical Action</h3>
+            <div class="narrative-voice">
+                "Before we commit to a diagnosis and initiate management, we must address the patient's massive daily intake of black tea and formally quantify her anxiety severity. What is your immediate next step in managing this clinical picture?"
+            </div>
+
+            <div class="decision-group" id="workup-options">
+                <button class="decision-option" onclick="selectOption(this, 'opt1')">
+                    <strong>Option A:</strong> Order a 24-hour urinary free cortisol level to rule out Cushing's syndrome, and request a stat echocardiogram to evaluate the palpitation episode.
+                </button>
+                <button class="decision-option" onclick="selectOption(this, 'opt2')">
+                    <strong>Option B:</strong> Counsel the patient to abruptly stop all tea intake starting tomorrow, and prescribe Alprazolam 0.5mg three times daily for rapid symptom control.
+                </button>
+                <button class="decision-option" onclick="selectOption(this, 'opt3')">
+                    <strong>Option C:</strong> Administer the Generalized Anxiety Disorder 7-item (GAD-7) scale, take a thorough inventory of caffeine intake to design a structured taper, and defer high-cost imaging or endocrine workup.
+                </button>
+            </div>
+
+            <button class="action-btn" onclick="revealWorkupSelection()">Confirm Choice & Reveal Rationale</button>
+
+            <div id="workup-reveal" class="reveal-box hidden-element">
+                <h4>Workup Rationale & Analysis</h4>
+                <p style="margin-top: 10px;"><strong>Option A (Low-Yield/Inappropriate):</strong> Incorrect. The patient exhibits absolutely no classic physical stigmata of hypercortisolism (e.g., central obesity, striae, proximal muscle weakness), rendering a urinary cortisol screen low-yield. A single, self-limiting panic episode with normal baseline cardiac exam doesn't warrant a stat echocardiogram.</p>
+                <p style="margin-top: 10px;"><strong>Option B (Clinical Pitfall):</strong> Incorrect. Suggesting abrupt caffeine cessation will induce severe caffeine withdrawal (rebound headaches, profound fatigue), complicating the clinical picture. Furthermore, prescribing high-potency, short-acting benzodiazepines like Alprazolam on a standing t.i.d. basis carrying immense risks of physiological dependence and rebound anxiety.</p>
+                <p style="margin-top: 10px;"><strong>Option C (Correct Approach):</strong> <strong>Excellent clinical reasoning.</strong> Utilizing a validated psychometric rating scale like the GAD-7 establishes a concrete diagnostic baseline. Recognizing caffeine as a major variable dictates a gradual, structured taper rather than cold-turkey cessation to preserve patient compliance.</p>
+            </div>
+        </section>
+
+        <!-- 8. Escalating Results -->
+        <section class="case-card hidden-element" id="escalating-section">
+            <h3>Escalating Objective Results</h3>
+            <div class="narrative-voice">
+                "The patient completes the psychometric assessment during the evaluation. Let's look at the quantitative data alongside the baseline severity scoring table to accurately stage her illness."
+            </div>
+
+            <h4 style="color: var(--teal-accent); margin-bottom: 10px;">Psychometric Baseline Staging</h4>
+            <div class="table-responsive">
+                <table class="clinical-table">
+                    <thead>
+                        <tr>
+                            <th>Scale Metric</th>
+                            <th>Patient Score</th>
+                            <th>Clinical Cut-offs & Management Staging</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: rgba(234, 179, 8, 0.05);">
+                            <td><strong>GAD-7 Scale</strong></td>
+                            <td class="flagged-abnormal">16</td>
+                            <td>0-4: Minimal; 5-9: Mild; 10-14: Moderate; <strong>≥15: Severe Anxiety Status</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pearl-card" style="margin-top: 20px;">
+                <h4>Clinical Insight: Somatosensory Amplification</h4>
+                <p>A GAD-7 score of 16 points clearly indicates severe clinical anxiety. In this severe tier, patients undergo intense *somatosensory amplification*—where natural physiological fluctuations (like mild sinus tachycardia from her 5 cups of black tea or minor intestinal peristalsis from IBS) are perceived as impending physical catastrophes. This mechanism explains both her isolated grocery store panic attack and her chronic, unyielding myofascial pain.</p>
+            </div>
+        </section>
+
+        <!-- 9. Final Diagnosis Reveal -->
+        <section class="case-card hidden-element" id="diagnosis-section">
+            <details class="differential-item" style="border: 1px solid var(--gold-highlight);">
+                <summary style="background-color: rgba(234, 179, 8, 0.1); color: var(--gold-highlight); font-size: 1.1rem; padding: 18px;">
+                    Click to Open Final Diagnostic Confirmation & Case Synthesis
+                </summary>
+                <div class="details-content" style="background-color: var(--bg-dark); line-height: 1.7;">
+                    <h4 style="color: var(--gold-highlight); margin-bottom: 10px;">Final Diagnostic Formulation</h4>
+                    <p><strong>Primary Diagnosis:</strong> Generalized Anxiety Disorder (ICD-10: F41.1 / DSM-5-TR: 300.02), Staged as Severe (GAD-7 = 16).</p>
+                    <p style="margin-top: 10px;"><strong>Secondary Framework & Comorbidities:</strong>
+                        <br>1. Irritable Bowel Syndrome (IBS), diarrhea/predominantly mixed pattern - heavily influenced by dysregulated autonomic tone.
+                        <br>2. Severe Myofascial Tension Pain secondary to chronic psychomotor agitation.
+                        <br>3. Exogenous Caffeine Exacerbation (400mg+ daily intake via black tea).
+                    </p>
+                    <p style="margin-top: 10px;"><strong>Clinical Reasoning Chain:</strong> The diagnosis is secure because the clinical history confirms free-floating, pervasive worry focused on multiple distinct life areas that has persisted for >6 months. The pathogenetic mechanism involves fronto-limbic dysregulation (poor amygdalar down-regulation by the prefrontal cortex). This creates constant muscle tension and sympathetic overactivity, which was further amplified by heavy daily tea intake, leading to a single, isolated panic attack that does not meet the criteria for Panic Disorder.</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- 10. Management Plan -->
+        <section class="case-card hidden-element" id="management-section">
+            <h3>Evidence-Based Management Strategy</h3>
+            <p style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-muted);">A multi-modal, tiered approach incorporating pharmacotherapy, lifestyle modulation, and cognitive therapies.</p>
+
+            <div class="flowchart-seq">
+                <div class="flowchart-step">
+                    <div class="flowchart-title">Tier 1: Immediate Lifestyle & Support</div>
+                    <p>Initiate a structured, gradual caffeine reduction schedule (tapering tea consumption down by 1 cup every 3-4 days to reach a max of 1 cup early in the morning). Educate the patient on sleep hygiene to combat middle-insomnia without introducing sedatives.</p>
+                </div>
+                <div class="flowchart-step">
+                    <div class="flowchart-title">Tier 2: Primary Pharmacotherapy Choice</div>
+                    <p>Start an SSRI, specifically **Sertraline 25mg orally daily** for the first week, with an intentional plan to up-titrate to a target therapeutic dose of 50-100mg daily. 
+                    <br><em>*Critical Patient Education Caveat:*</em> Warn the patient that SSRIs can cause a transient, paradoxical increase in anxiety and jitteriness during the first 7-14 days. Starting at a half-dose minimizes this effect and ensures adherence.</p>
+                </div>
+                <div class="flowchart-step">
+                    <div class="flowchart-title">Tier 3: Long-term Psychotherapy</div>
+                    <p>Refer to a clinical psychologist for **Cognitive Behavioral Therapy (CBT)** focusing on worry-postponement, cognitive restructuring of worst-case scenarios, and progressive muscle relaxation (PMR) to target her severe myofascial trapezius pain.</p>
+                </div>
+            </div>
+
+            <div class="pearl-card">
+                <h4>Guideline-Referenced Justification (NICE / APA Guidelines)</h4>
+                <p>For severe GAD (GAD-7 ≥ 15), combination therapy with an SSRI and structured CBT yields the highest effect size and lowest rates of relapse compared to either modality alone. Benzodiazepines are strictly relegated to short-term, episodic rescue use (not exceeding 2 weeks) if anxiety becomes completely incapacitating during the initial SSRI titration window.</p>
+            </div>
+        </section>
+
+        <!-- 11. Teaching Points -->
+        <section class="case-card hidden-element" id="teaching-section">
+            <h3>Key Learning & Teaching Points</h3>
+            <ul style="margin-left: 20px; display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                <li><strong>Somatic Masking:</strong> GAD in general practice frequently presents not as a primary complaint of "worrying," but via somatic vectors: refractory muscle tension, tension headaches, and functional GI disorders like IBS. Always screen for psychic anxiety when multiple somatic systems are involved.</li>
+                <li><strong>The Amygdalar Jitteriness Window:</strong> A classic therapeutic pitfall is initiating SSRIs at full therapeutic doses (e.g., Sertraline 50-100mg or Escitalopram 10mg) in highly anxious patients. This frequently triggers an acute exacerbation of panic/jitters, leading the patient to permanently abandon the medication. Always "start low and go slow" in anxiety states.</li>
+                <li><strong>Premature Diagnostic Closure (Cognitive Error):</strong> Avoid pinning a diagnosis of Panic Disorder onto a patient based on a single, isolated panic attack. Panic attacks are non-specific cross-diagnostic phenomena that can occur within severe GAD, MDD, or PTSD.</li>
+                <li><strong>Substance Exacerbation Audit:</strong> Never underestimate the pathogenetic power of standard dietary habits. Over-consumption of black tea or coffee directly opposes the GABAergic goals of therapy and must be managed via a structured taper, not abrupt discontinuation.</li>
+            </ul>
+        </section>
+
+        <!-- 12. Self-Assessment Quiz -->
+        <section class="case-card hidden-element" id="quiz-section">
+            <h3>Interactive Self-Assessment</h3>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; color: var(--text-muted);">Test your mastery of the diagnostic and therapeutic principles illustrated in this case.</p>
+
+            <!-- Question 1 -->
+            <div class="quiz-item">
+                <div class="quiz-question">1. Why is starting Sertraline at 25mg daily preferred over starting at a standard dose of 50mg daily for this patient?</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, false, 'Sertraline is cleared significantly faster in patients with concurrent IBS.', 'q1')">A. Because Sertraline metabolism is accelerated by heavy caffeine consumption.</button>
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, true, 'Correct! Highly anxious patients are hypersensitive to early serotonergic side effects, which can cause a temporary spike in physical anxiety symptoms.', 'q1')">B. To minimize the risk of a paradoxical, transient spike in anxiety and physical jitteriness during the first two weeks.</button>
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, false, 'Incorrect. SSRIs take 4-6 weeks to reach full antidepressant effect regardless of the starting dose.', 'q1')">C. Because lower doses achieve therapeutic steady-state levels significantly faster in females.</button>
+                </div>
+                <div id="q1-feedback" class="quiz-feedback hidden-element"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-item">
+                <div class="quiz-question">2. Which feature of this patient's case most clearly differentiates her presentation from Panic Disorder?</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, false, 'Incorrect. IBS is highly comorbid with both conditions and does not differentiate them.', 'q2')">A. The clear presence of secondary functional gastrointestinal symptoms (IBS).</button>
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, false, 'Incorrect. Severe muscle tension is a core somatic criterion for GAD, but does not rule out Panic Disorder on its own.', 'q2')">B. The severe localized muscle tension across the trapezius muscles.</button>
+                    <button class="quiz-opt-btn" onclick="checkAnswer(this, true, 'Precisely. Panic Disorder requires recurrent, unexpected attacks and subsequent worry centered exclusively on the attacks. Her primary problem is broad, constant, free-floating worry across multiple daily domains.', 'q2')">C. The worry is continuous, broad-based, and covers multiple daily domains rather than focusing strictly on the fear of having another panic attack.</button>
+                </div>
+                <div id="q2-feedback" class="quiz-feedback hidden-element"></div>
+            </div>
+        </section>
+
+        <!-- 13. References -->
+        <section class="case-card">
+            <h3>Evidence-Based References</h3>
+            <ul style="margin-left: 20px; margin-top: 15px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1;">
+                <li><strong>National Institute for Health and Care Excellence (NICE) Guideline CG113:</strong> Generalized anxiety disorder and panic disorder in adults: management. Updated guidelines on multi-modal sequencing.</li>
+                <li><strong>American Psychiatric Association (APA):</strong> Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR). Arlington, VA, 2022.</li>
+                <li><strong>Stahl, S. M. (2021):</strong> Prescriber's Guide: Stahl's Essential Psychopharmacology, 7th Edition. Cambridge University Press. (Section on SSRI initiation kinetics in anxious phenotypes).</li>
+            </ul>
+        </section>
+
+        <!-- 14. Footer -->
+        <footer class="site-footer">
+            <p><strong>Dr. Hamid Fazal's Psychiatry Case Scenario Series</strong></p>
+            <p>MBBS, ECFMG Certified, PGD (Nutrition) | Field Registered Medical Officer, Karachi</p>
+            <p style="font-size: 0.8rem; color: #64748b; margin-top: 15px;">&copy; 2026 Dr. Hamid Fazal. Built for Clinical Reasoning & Medical Education Dashboards.</p>
+        </footer>
+
+    </div>
+
+    <!-- Vanilla Javascript Logic for Interactivity -->
+    <script>
+        let selectedWorkupOpt = null;
+
+        function selectOption(element, optionCode) {
+            // Remove 'selected' styling from all buttons in the group
+            const options = document.querySelectorAll('#workup-options .decision-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected styling to the clicked element
+            element.classList.add('selected');
+            selectedWorkupOpt = optionCode;
+        }
+
+        function revealWorkupSelection() {
+            if (!selectedWorkupOpt) {
+                alert("Please select a management/workup option before proceeding.");
+                return;
+            }
+
+            // Reveal the rationale box
+            document.getElementById('workup-reveal').classList.remove('hidden-element');
+
+            // Unroll the escalating case sections sequentially to mimic an evolving case
+            document.getElementById('escalating-section').classList.remove('hidden-element');
+            document.getElementById('diagnosis-section').classList.remove('hidden-element');
+            document.getElementById('management-section').classList.remove('hidden-element');
+            document.getElementById('teaching-section').classList.remove('hidden-element');
+            document.getElementById('quiz-section').classList.remove('hidden-element');
+
+            // Smooth scroll down to the next clinical reveal
+            document.getElementById('escalating-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function checkAnswer(buttonElement, isCorrect, feedbackText, questionId) {
+            const feedbackDiv = document.getElementById(`${questionId}-feedback`);
+            
+            // Clear prior states inside this specific question block
+            const siblings = buttonElement.parentNode.querySelectorAll('.quiz-opt-btn');
+            siblings.forEach(sib => {
+                sib.classList.remove('correct', 'incorrect');
+            });
+
+            // Apply appropriate CSS response class
+            if (isCorrect) {
+                buttonElement.classList.add('correct');
+            } else {
+                buttonElement.classList.add('incorrect');
+            }
+
+            // Display feedback content
+            feedbackDiv.innerHTML = feedbackText;
+            feedbackDiv.classList.remove('hidden-element');
+        }
+    </script>
+</body>
+</html>
+
